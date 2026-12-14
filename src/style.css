@@ -1,0 +1,224 @@
+/* Нийт хуудсанд ижил өнгө, зай, товч ашиглана. */
+:root { --orange:#ff681d; --ink:#151619; --gray:#656871; --border:#e0e1e5; font: 16px/1.55 'Manrope Variable', Arial, sans-serif; color:var(--ink); background:#f6f7f9; }
+* { box-sizing:border-box }
+body, h1, h2, h3, p { margin:0 }
+#root { min-height:100svh; display:flex; flex-direction:column }
+main { flex:1 }
+button, input, textarea, select { font:inherit; color:inherit }
+a { text-decoration:none; color:inherit }
+button, a { -webkit-tap-highlight-color:transparent; transition:background .18s,color .18s,border .18s,transform .18s }
+button { cursor:pointer; border:none; padding:0; background:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:700 }
+button:disabled { opacity:.46; cursor:not-allowed }
+svg { flex:none; width:20px; height:20px; stroke-width:1.9 }
+:focus-visible { outline:3px solid #ec7b38; outline-offset:3px }
+.wrap { width:min(87%,1280px); margin:auto }
+.row, .bar, .account, nav, .actions, .plain, .more, .slider, footer .wrap { display:flex; align-items:center; gap:16px }
+.row, .bar, footer .wrap { justify-content:space-between }
+.actions, .row { flex-wrap:wrap }
+.actions { gap:12px }
+.plain, .more { gap:9px; font-weight:700; font-size:15px }
+.more:hover, .text:hover, .plain:hover:is(a,button) { color:var(--orange) }
+.more svg { color:#f45b0d }
+.btn { font-size:16px; font-weight:800; min-height:54px; padding:0 26px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; gap:10px; background:var(--orange); color:white; white-space:nowrap }
+.btn:hover:not(:disabled) { background:#e94f00; transform:translateY(-1px) }
+.small { min-height:44px; font-size:14px; padding:0 19px }
+.small svg { width:18px }
+.btn.light { background:#eff0f3; color:var(--ink) }
+.btn.light:hover:not(:disabled) { background:#e3e5e9 }
+.btn.glass { background:#18191b88; border:1px solid #ffffff7d; backdrop-filter:blur(8px) }
+.glass:hover:not(:disabled) { background:#ffffff26; border-color:white }
+p { color:var(--gray); margin:12px 0; overflow-wrap:anywhere }
+h2 { display:flex; align-items:center; gap:16px; font-size:clamp(26px,2.55vw,40px); font-weight:800; letter-spacing:-.045em; line-height:1.2 }
+h2::before { content:""; width:6px; height:.83em; background:var(--orange); transform:skew(-16deg); box-shadow:9px 0 0 var(--orange); margin:0 6px 0 4px; flex:none }
+h3 { font-size:21px; line-height:1.35; letter-spacing:-.035em; font-weight:800; overflow-wrap:anywhere }
+strong { font-size:19px; font-weight:800; color:#df5004 }
+
+/* Толгой болон нүүр зураг */
+header { background:#0d0e10; color:white; position:relative; z-index:3; border-bottom:1px solid #ffffff19 }
+.bar { height:80px }
+.logo { display:flex; align-items:center; font:italic 1000 25px/1 Arial,sans-serif; letter-spacing:-1px; -webkit-text-stroke:1px; white-space:nowrap }
+.logo img { width:48px; margin-right:8px }
+.logo span { color:var(--orange); margin-left:4px }
+nav { height:100%; gap:clamp(15px,2.25vw,38px) }
+nav a { display:flex; align-items:center; position:relative; height:100%; font-size:15px; font-weight:650; white-space:nowrap; color:#ddd }
+nav a:hover, nav a.active { color:var(--orange) }
+nav a.active::after { content:""; position:absolute; height:3px; background:var(--orange); bottom:0; width:100% }
+.account { gap:24px }
+.mobile { display:none }
+.hero { background:#080809; color:#fff; isolation:isolate; position:relative }
+.steppe { --photo:url(/steppe.webp) }
+.garage { --photo:url(/garage.webp) }
+.hero::before, .auth::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#08090bf5 0%,#090a0cc4 22%,transparent 57%),linear-gradient(transparent 75%,#08090b87),var(--photo) center / cover no-repeat }
+.heroInner { min-height:clamp(520px,40vw,760px); display:flex; flex-direction:column; justify-content:center; position:relative; padding:55px 0 93px }
+.kicker { color:#ff873f; display:flex; gap:13px; align-items:center; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:2.1px }
+.pattern { display:block; width:45px; height:23px; background:url(/hee.svg) center/contain no-repeat }
+h1 { font-weight:800; font-size:clamp(62px,5.7vw,96px); letter-spacing:-.055em; line-height:1.045; margin:19px 0 }
+em { font-style:normal; color:var(--orange) }
+.intro p { max-width:min(435px,37vw); font-size:clamp(16px,1.26vw,20px); color:#dddde0; font-weight:500; line-height:1.65; margin:0 0 30px }
+.slider { position:absolute; bottom:30px; gap:10px; font-size:13px; font-weight:700; color:#bbb }
+.slider button { border-radius:50%; height:38px; width:38px; border:1px solid #ffffff5c; color:white; background:#10111455 }
+.slider button:hover { background:#ffffff35 }
+.slider b { margin-left:12px; color:white }
+.line { width:82px; height:3px; background:#ffffff4d; position:relative }
+.line i { width:50%; position:absolute; height:100%; background:var(--orange); transition:left .2s }
+
+/* Үйлчилгээний карт */
+.featured { padding:46px 0 64px }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:28px }
+.service { background:white; border-radius:16px; padding:24px; position:relative; border:1px solid #e7e7ea; min-height:234px; overflow:hidden; box-shadow:0 3px 9px #13162004 }
+.service:hover { transform:translateY(-4px); border-color:#ffa36b }
+.service strong { display:block; font-size:17px; margin-top:5px }
+.service p { font-size:14px; margin-bottom:121px }
+.part { position:absolute; bottom:6px; right:10px; width:min(52%,142px); aspect-ratio:1; background:url(/parts.webp) 0 0 / 400% 200%; transition:transform .3s }
+.service:hover .part { transform:scale(1.05) }
+.round { position:absolute; bottom:22px; left:23px; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:#222; border:1px solid #ddd }
+.service:hover .round { color:white; background:var(--orange); border:none }
+.search { position:relative; max-width:550px; margin:24px 0 }
+.search svg { position:absolute; top:14px; left:15px; color:#757882 }
+.search input { padding-left:46px }
+footer { background:#101113; color:#ccc; padding:28px 0; font-size:14px }
+footer a:hover { color:white }
+
+/* Бүртгэл, захиалгын маягт */
+.page { padding:50px 0 76px }
+.page > .row, .page > h2 { margin-bottom:26px }
+.panel { padding:28px; background:white; border-radius:16px; border:1px solid var(--border); min-width:0 }
+.auth { position:relative; isolation:isolate; padding:64px 6%; background:#111; min-height:calc(100svh - 156px); display:grid; align-items:center; --photo:url(/garage.webp) }
+.auth::before { opacity:.7 }
+.narrow { width:min(440px,100%); margin:auto; padding:36px }
+.narrow h2 { margin-bottom:18px }
+.narrow .text { width:100%; margin-top:15px }
+.text { padding:6px; font-size:15px; color:#bd4200; font-weight:750 }
+form { display:grid; gap:18px }
+label { display:grid; gap:7px; font-weight:700; font-size:15px; min-width:0 }
+input, textarea, select { background:white; border:1px solid #d5d7dc; padding:11px 13px; border-radius:8px; width:100%; min-width:0; min-height:48px; font-size:16px; font-weight:500 }
+textarea { resize:vertical; min-height:100px }
+.fields, .layout, .stats, .carGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px }
+.layout { grid-template-columns:1.6fr 1fr; align-items:start; gap:24px }
+.hours { display:grid; grid-template-columns:repeat(5,1fr); gap:8px }
+.hours button { border-radius:8px; padding:10px 0; border:1px solid var(--border) }
+.hours button:disabled { text-decoration:line-through }
+.hours button[aria-pressed=true]:enabled { background:#191a1c; color:white }
+.summary { position:sticky; top:20px }
+.summary .row { border-top:1px solid var(--border); padding-top:18px; margin:18px 0 8px }
+.summary .btn, .summary .text { margin-top:18px; width:100% }
+.error, .warning { color:#a42121; background:#fff1ee; padding:12px; border-radius:8px; margin:10px 0; font-size:14px }
+.loading, .empty { display:grid; place-content:center; text-align:center }
+.toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); padding:14px 18px; color:white; background:#196040; border-radius:8px; z-index:5; width:max-content; max-width:95%; pointer-events:none }
+.carGrid, .stats { grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 0 }
+.car > svg { width:42px; height:42px; color:var(--orange); margin-bottom:8px }
+.plate { display:inline-block; border:2px solid; padding:3px 12px; border-radius:6px; font-size:19px; font-weight:800; margin:18px 0 }
+.car .actions button { padding:6px }
+
+/* Засварын явц ба админы тайлан */
+.medium { max-width:950px }
+.orders { display:grid; gap:18px; margin-top:18px }
+.steps { margin:26px 0 0; padding:0; list-style:none; display:flex; gap:5px }
+.steps li { flex:1; border-top:5px solid #e6e7eb; padding:10px 0; font-weight:700; color:#737781; font-size:14px }
+.steps .done { color:#1d1e21; border-color:var(--orange) }
+.steps li[aria-current] { color:#c24600 }
+.orders .actions:not(:empty) { margin-top:18px }
+.orders select { width:auto }
+.danger { color:#b53026; font-size:14px; padding:10px }
+.stats > div { background:#202124; color:#ddd; border-radius:12px; padding:22px; font-size:15px }
+.stats strong { display:block; margin-top:8px; color:white; font-size:26px }
+.stats > div:last-child strong { color:#ff883e }
+
+/* Жижиг дэлгэцийн зохион байгуулалт */
+.invoice { background:#f6f7f9; border-radius:10px; padding:14px; margin-top:18px; font-size:14px }
+.invoice .row + .row { margin-top:6px }
+.invoice .text { margin-top:7px }
+.invoice span, .catalogRow b { overflow-wrap:anywhere }
+.partRow { display:grid; grid-template-columns:minmax(0,2fr) 88px minmax(0,1fr) 30px; align-items:end; gap:8px }
+.partRow button { min-height:48px }
+.catalogRow { padding:16px 0 }
+.catalogRow + .catalogRow { border-top:1px solid var(--border) }
+.catalogRow small { display:block; color:var(--gray); margin-top:6px }
+.catalogRow small a { text-decoration:underline }
+@media (max-width:1280px) {
+  .wrap { width:91% }
+  .account { gap:14px }
+  nav { gap:15px }
+  nav a, .account .plain { font-size:14px }
+  .logo { font-size:21px }
+  .logo img { width:40px }
+  .grid { gap:14px }
+  .service { padding:19px; min-height:212px }
+  .service h3 { font-size:19px }
+  .hero::before { background-position:45% center }
+}
+@media (max-width:1080px) {
+  .mobile { display:flex; color:white; padding:6px }
+  .mobile svg { width:25px; height:25px }
+  .desktop, nav { display:none }
+  nav.open { display:flex; position:absolute; top:100%; left:0; width:100%; background:#101113; height:auto; flex-direction:column; gap:0; align-items:stretch; padding:10px 5% 18px }
+  nav a { padding:13px 0; font-size:16px }
+  nav a.active::after { display:none }
+  nav button.mobile { justify-content:flex-start; padding:12px 0 }
+  .bar { height:68px }
+  .grid, .carGrid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .service { min-height:230px; padding:22px }
+  .layout { grid-template-columns:1fr }
+  .summary { position:static }
+  .intro p { max-width:42vw }
+  .hero::before { background-position:42% center; opacity:.85 }
+  h1 { font-size:55px }
+  .hero .btn { padding:0 17px; min-height:49px; font-size:14px }
+  footer .wrap { flex-wrap:wrap }
+}
+@media (max-width:760px) {
+  .partRow { grid-template-columns:70px minmax(0,1fr) 26px }
+  .partRow label:first-child { grid-column:1/-1 }
+  .wrap { width:90% }
+  .heroInner { justify-content:flex-start; min-height:0; padding:38px 0 clamp(253px,63vw,405px) }
+  .hero::before { background:linear-gradient(#080809 0%, transparent 30%, transparent 77%,#080809b8),var(--photo) 93% center/cover; top:auto; height:clamp(285px,71vw,460px); opacity:1 }
+  .kicker { font-size:11px; letter-spacing:1.7px; gap:10px }
+  .pattern { width:38px }
+  h1 { font-size:clamp(43px,10.7vw,60px); margin:14px 0 }
+  .intro p { font-size:15px; max-width:440px; margin-bottom:20px }
+  .hero .btn { padding:0 12px; gap:7px; min-height:46px }
+  .hero .actions { gap:10px }
+  .slider { bottom:16px }
+  .slider button { width:34px; height:34px }
+  .featured, .page { padding:32px 0 42px }
+  .row { gap:12px }
+  .grid { gap:12px; margin-top:21px }
+  .service { min-height:195px; padding:16px }
+  .service h3 { font-size:17px }
+  .service strong { font-size:15px }
+  .service p { margin-bottom:100px; font-size:13px }
+  .part { width:min(60%,115px); right:5px; bottom:7px }
+  .round { bottom:15px; left:14px; width:30px; height:30px }
+  .round svg { width:17px }
+  .account .small { display:none }
+  .account { gap:10px }
+  .account .plain { font-size:14px; gap:5px }
+  .panel { padding:20px }
+  .auth { padding:42px 5%; grid-template-columns:100% }
+  .carGrid, .fields { grid-template-columns:1fr }
+  .hours { grid-template-columns:repeat(3,1fr) }
+  .stats { gap:8px; grid-template-columns:1fr 1fr }
+  .stats > div { padding:15px; font-size:13px }
+  .stats > div:last-child { grid-column:1/-1 }
+  .steps { display:grid; gap:0 }
+  .steps li { border-top:none; border-left:4px solid #e6e7eb; padding:6px 10px }
+  .steps li.done { border-color:var(--orange) }
+  footer .wrap { flex-direction:column; align-items:start; gap:8px }
+}
+@media (max-width:510px) {
+  .featured h2 { font-size:22px; gap:10px }
+  .featured h2::before { width:4px; box-shadow:6px 0 var(--orange) }
+  .more { font-size:13px; gap:4px }
+  .more svg { width:16px }
+  .hero .btn { flex:1; font-size:13px; padding:0 6px }
+  .hero .btn svg { width:17px }
+  .service { padding:14px; min-height:181px }
+  .service h3 { font-size:16px }
+  .logo { font-size:19px }
+}
+@media (max-width:370px) {
+  .hero .btn svg { display:none }
+  .grid { grid-template-columns:1fr }
+  .featured h2 { font-size:18px }
+  .logo img { width:31px }
+}
